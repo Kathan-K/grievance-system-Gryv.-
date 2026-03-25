@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6;
+  --color-secondary: #64748b;
+  --color-accent: #10b981;
+  --color-danger: #ef4444;
+  --color-bg-base: var(--bg-base);
+  --color-card-base: var(--card-base);
+  --color-border-base: var(--border-base);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+}
+
+:root {
+  --bg-base: #f8fafc;
+  --card-base: rgba(255, 255, 255, 0.8);
+  --border-base: rgba(0, 0, 0, 0.1);
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.dark {
+  --bg-base: #0f172a;
+  --card-base: rgba(30, 41, 59, 0.6);
+  --border-base: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
+
+body {
+  @apply bg-bg-base text-text-primary min-h-screen transition-colors duration-300;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+}
+
+.glass-morphism {
+  background: var(--card-base);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-base);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass-morphism {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.btn-primary {
+  @apply bg-primary hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.input-field {
+  @apply w-full px-4 py-4 rounded-xl bg-bg-base border border-border-base outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-text-primary placeholder:text-text-secondary;
+}
+
+.dark .input-field {
+  @apply bg-slate-900/50;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-base;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-500/30 rounded-full hover:bg-slate-500/50;
+}
